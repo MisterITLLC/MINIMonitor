@@ -1,0 +1,46 @@
+# Android Studio / Gradle / local configuration
+.gradle/
+**/build/
+.idea/
+*.iml
+local.properties
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.hprof
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*.tmp
+
+# Device data, diagnostic recordings and private exports
+*.csv
+*.CSV
+*.log
+trip-logs/
+exports/
+recordings/
+
+# App binaries / signing or credentials
+*.apk
+*.aab
+*.apks
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+secrets.properties
+google-services.json
+
+# Gradle's official wrapper JAR belongs in version control when generated.
+!gradle/wrapper/gradle-wrapper.jar

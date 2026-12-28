@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {NativeCX} from './app/src/main/assets/native.mjs';
+let sent=[],closed=0;
+globalThis.window={NativeMini:{connect(){window.miniNativeEvent('ready','')},send(cmd){sent.push(cmd);window.miniNativeEvent('data','410C');window.miniNativeEvent('data','0B98\r>');window.miniNativeEvent('written','')},close(){closed++}}};
+const cx=new NativeCX(()=>{throw Error('Unexpected loss')});
+await cx.selectAndConnect();
+assert.equal(await cx.send('010C'),'410C0B98\r');
+assert.deepEqual(sent,['010C']);
+cx.close();assert.equal(closed,1);await assert.rejects(cx.send('010C'),/not ready/);
+console.log('PASS: native JavaScript bridge simulated connect, split notification, write acknowledgment and closed-state rejection.');

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d141c"><meta name="description" content="Private MINI vehicle diagnostics and local session recording.">
+<title>MINI Monitor</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h4l3-7 4 12 3-5h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MINI Monitor</div><span id="modeBadge" class="sim off">DISCONNECTED</span></header>
+<div class="vehicle"><div><h1>2013 MINI Clubman S</h1><p class="sub">AUTOMATIC • 165,628 MILES AT INTAKE</p></div><div class="session"><b id="connection">OFFLINE</b><br><span id="recstate">Not recording</span></div></div>
+<div class="setup" id="setup"><div class="setup-info"><b id="setupTitle">Connect your OBDLink CX</b><p id="setupText" class="small">Park safely. Plug in the adapter, turn on ignition, and close other OBD apps.</p></div><div class="setup-actions"><button type="button" class="btn" id="connect">Connect CX</button><button type="button" class="btn alt" id="demo">Try demo</button><button type="button" class="btn alt is-hidden" id="disconnect">Disconnect</button></div></div>
+<nav class="nav" aria-label="Main navigation"><button data-tab="monitor" aria-selected="true">Monitor</button><button data-tab="sensors" aria-selected="false">Sensors</button><button data-tab="diag" aria-selected="false">Diagnostics</button><button data-tab="logs" aria-selected="false">Trip logs</button></nav>
+<section id="monitor" class="screen">
+<div class="panel main-status">
+<div class="status off" id="status"><span class="status-icon">⌁</span><div><b id="statusTitle">Awaiting connection</b><p id="statusText">Connect the OBDLink CX, or explore simulated readings.</p></div></div>
+</div>
+<section class="monitor-block" aria-labelledby="liveHeading">
+<div class="block-heading"><h2 id="liveHeading">Live readings</h2><button class="text-btn" id="editSensors">Choose sensors</button></div>
+<div class="panel featured" id="featured">
+ <div id="rpmTile"><p class="label">Engine speed</p><div class="read accent" id="rpm">— <span>rpm</span></div><p class="received off" id="rpmNote">Not connected</p></div>
+ <div class="right" id="speedTile"><p class="label">Road speed</p><div class="read" id="speed">— <span>mph</span></div><p class="received off" id="speedNote">Not connected</p></div>
+</div>
+<div class="metrics live-metrics" id="metrics"></div>
+<p class="empty-note" id="emptyMonitor" hidden>No live readings selected. Use Sensors to choose which values to display.</p>
+</section>
+<section class="monitor-block" aria-labelledby="graphHeading">
+<div class="block-heading"><h2 id="graphHeading">Live graphs</h2><span class="small">Last 60 seconds</span></div>
+<div class="graph-grid" id="graphs"></div>
+<p class="empty-note" id="emptyGraphs" hidden>No graphs selected. Choose Graph for any sensor from the Sensors tab.</p>
+</section>
+<div class="actions"><button class="btn" id="record" disabled>Start recording</button><button class="btn alt is-hidden" id="simulate">Simulate stall</button></div>
+<p class="foot" id="actionNote">Recording begins only with recent zero road speed. Keep this page open and the screen awake. The app never writes to vehicle control modules.</p>
+<div class="panel events"><h2>Recent observations</h2><div id="events"><p class="small">No observations yet.</p></div></div>
+</section>
+<section id="sensors" class="screen" hidden>
+<div class="panel sensor-panel">
+<div class="settings-heading"><div><h2 class="section-title">Sensor settings</h2><p class="small">Choose each option independently. Settings are saved on this device.</p></div><button class="btn alt reset-btn" id="resetSensors">Reset defaults</button></div>
+<p class="settings-status" id="sensorStatus">Connect to the CX to identify supported sensors.</p>
+<div class="sensor-scroll">
+<table class="sensor-table">
+ <thead><tr><th scope="col" class="sensor-name-heading">Sensor</th><th scope="col"><label class="column-toggle"><span>Monitor</span><input type="checkbox" id="allMonitor" aria-label="Select all available sensors for Monitor"></label></th><th scope="col"><label class="column-toggle"><span>Graph</span><input type="checkbox" id="allGraph" aria-label="Select all available sensors for Graph"></label></th><th scope="col"><label class="column-toggle"><span>Record</span><input type="checkbox" id="allRecord" aria-label="Select all available sensors for Record"></label></th></tr></thead>
+ <tbody id="sensorRows"></tbody>
+</table>
+</div>
+<p class="small settings-help"><strong>Monitor:</strong> live number · <strong>Graph:</strong> live 60-second trend · <strong>Record:</strong> sensor samples in the CSV when a session is recording, even without Monitor or Graph.</p>
+<p class="small settings-help">Misfire counts are ECU Mode 06 cycle results, not instant events. Low-range fuel pressure is a generic rail reading, not confirmed pump delivery pressure. Unreported counts stay blank.</p>
+<p class="small settings-help">RPM and road speed are always checked internally for stall observations and stationary controls. Unchecked Record sensors do not get individual reading rows. Settings are locked during recording or while motion is not ruled out.</p>
+</div>
+</section>
+<section id="diag" class="screen" hidden>
+<div class="panel"><h2 class="section-title">Fault codes</h2><p class="small">Read generic stored, pending and permanent engine/emissions codes while parked. No clearing or programming. This is not a full MINI DME/EGS scan.</p><div class="actions"><button class="btn" id="scan" disabled>Read fault codes</button></div><div id="results" class="small">No scan performed.</div></div>
+<div class="panel"><h2 class="section-title">Reading explanations</h2><div id="explain"></div></div>
+</section>
+<section id="logs" class="screen" hidden><div class="panel"><h2 class="section-title">Session recordings</h2><p class="small">CSV files store timestamped readings from sensors selected for Record, along with session observations, locally on this device. Download after parking and upload the CSV to ChatGPT. Demo data is labeled separately.</p><div id="loglist" class="empty">No completed recordings. Start and stop one from Monitor.</div></div></section>
+<div class="notice">Safety: this MINI has an unresolved intermittent stall. Use the monitor for stationary testing. Do not intentionally reproduce the fault in traffic or interact with the phone while driving. Missing or stale data does not mean the engine stopped.</div>
+</main>
+<script type="module" src="./app.mjs"></script></body></html>
